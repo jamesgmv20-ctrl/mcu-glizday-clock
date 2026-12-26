@@ -81,7 +81,7 @@ export function switchTrack(trackPath: string) {
 }
 
 export default function Countdown() {
-  const [showDate, setShowDate] = useState(true);
+  const [showCountdown, setShowCountdown] = useState(false);
   const [time, setTime] = useState<TimeLeft | null>(null);
   const [displayValues, setDisplayValues] = useState({
     months: "00",
@@ -140,7 +140,7 @@ export default function Countdown() {
       const initialTime = calculateTimeLeft();
       if (!initialTime) return;
 
-      setShowDate(false);
+      setShowCountdown(true);
       setTime(initialTime);
 
       const chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -205,13 +205,12 @@ export default function Countdown() {
   }, [time]);
 
   return (
-    <div className="countdown-container absolute top-[57%] left-1/2 -translate-x-1/2 translate-y-[90%] z-10 pointer-events-none whitespace-nowrap flex justify-center items-center opacity-0">
+    <div className="countdown-container absolute top-[57%] left-1/2 -translate-x-1/2 translate-y-[1vmin] z-10 pointer-events-none whitespace-nowrap flex flex-col items-center justify-center gap-[1vmin] opacity-0">
       {/* Static date */}
       <div
-        className="absolute font-[var(--font-cinzel)] text-[4vmin] sm:text-[3vmin] font-bold text-white tracking-[1vmin] sm:tracking-[0.5vmin] transition-opacity duration-500"
+        className="font-[var(--font-cinzel)] text-[4vmin] sm:text-[3vmin] leading-none font-bold text-white tracking-[1vmin] sm:tracking-[0.5vmin]"
         style={{ 
-          textShadow: "0 0.4vmin 2vmin rgba(255, 255, 255, 0.377)",
-          opacity: showDate ? 1 : 0 
+          textShadow: "0 0.4vmin 2vmin rgba(255, 255, 255, 0.377)"
         }}
       >
         JANUARY 22, 2027
@@ -220,7 +219,7 @@ export default function Countdown() {
       {/* Countdown wrapper */}
       <div
         className="flex items-start gap-[1.5vmin] sm:gap-[1vmin] transition-opacity duration-500"
-        style={{ opacity: showDate ? 0 : 1 }}
+        style={{ opacity: showCountdown ? 1 : 0 }}
       >
         <TimeBox value={displayValues.months} label="MONTHS" />
         <Separator />
