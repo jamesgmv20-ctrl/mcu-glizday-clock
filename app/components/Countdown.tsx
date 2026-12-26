@@ -10,28 +10,34 @@ interface TimeLeft {
   seconds: number;
 }
 
-const TARGET_DATE = new Date("December 18, 2026 00:00:00");
+const TARGET_DATE = new Date(2027, 0, 22, 0, 0, 0);
 
 function calculateTimeLeft(): TimeLeft | null {
   const now = new Date();
-  if (now >= TARGET_DATE) return null;
+  if (now >= TARGET_DATE) {
+    return { months: 0, days: 0, hours: 0, minutes: 0, seconds: 0 };
+  }
 
   let months =
     (TARGET_DATE.getFullYear() - now.getFullYear()) * 12 +
     (TARGET_DATE.getMonth() - now.getMonth());
 
-  if (now.getDate() > TARGET_DATE.getDate()) months--;
-
   const futureDate = new Date(now);
-  futureDate.setMonth(futureDate.getMonth() + months);
-  const diff = TARGET_DATE.getTime() - futureDate.getTime();
+  futureDate.setMonth(now.getMonth() + months);
+  while (months > 0 && futureDate > TARGET_DATE) {
+    months--;
+    futureDate.setTime(now.getTime());
+    futureDate.setMonth(now.getMonth() + months);
+  }
+
+  const secondsLeft = Math.ceil((TARGET_DATE.getTime() - futureDate.getTime()) / 1000);
 
   return {
     months,
-    days: Math.floor(diff / 86400000),
-    hours: Math.floor((diff % 86400000) / 3600000),
-    minutes: Math.floor((diff % 3600000) / 60000),
-    seconds: Math.floor((diff % 60000) / 1000),
+    days: Math.floor(secondsLeft / 86400),
+    hours: Math.floor((secondsLeft % 86400) / 3600),
+    minutes: Math.floor((secondsLeft % 3600) / 60),
+    seconds: secondsLeft % 60,
   };
 }
 
@@ -145,12 +151,13 @@ export default function Countdown() {
         const elapsed = Date.now() - startTime;
         if (elapsed >= shuffleDuration) {
           clearInterval(shuffleInterval);
+          const currentTime = calculateTimeLeft() ?? initialTime;
           setDisplayValues({
-            months: formatTwoDigits(initialTime.months),
-            days: formatTwoDigits(initialTime.days),
-            hours: formatTwoDigits(initialTime.hours),
-            minutes: formatTwoDigits(initialTime.minutes),
-            seconds: formatTwoDigits(initialTime.seconds),
+            months: formatTwoDigits(currentTime.months),
+            days: formatTwoDigits(currentTime.days),
+            hours: formatTwoDigits(currentTime.hours),
+            minutes: formatTwoDigits(currentTime.minutes),
+            seconds: formatTwoDigits(currentTime.seconds),
           });
           // Try to play when countdown starts
           tryPlayAudio();
@@ -207,7 +214,7 @@ export default function Countdown() {
           opacity: showDate ? 1 : 0 
         }}
       >
-        DECEMBER 18, 2026
+        JANUARY 22, 2027
       </div>
 
       {/* Countdown wrapper */}

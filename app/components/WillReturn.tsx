@@ -31,7 +31,7 @@ export default function WillReturn() {
   const cycleStartRef = useRef<number>(0);
   const startedRef = useRef(false);
 
-  const name = searchParams.get("name") || "KMaar";
+  const name = searchParams.get("name") || "Gliz";
 
   useEffect(() => {
     const unsubscribe = subscribeWillReturn(setEnabled);
@@ -91,10 +91,10 @@ export default function WillReturn() {
           {name}
         </span>
         <span className={`inline transition-opacity duration-1000 ${step >= 2 ? "opacity-100" : "opacity-0"}`}>
-          {" "}Will Return In{" "}
+          {" "}will return in{" "}
         </span>
         <span className={`inline transition-opacity duration-1000 ${step >= 3 ? "opacity-100" : "opacity-0"}`}>
-          Avengers: Doomsday
+          Avengers: Glizday
         </span>
       </p>
     </div>
